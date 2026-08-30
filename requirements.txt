@@ -1,0 +1,6 @@
+# The agent itself is standard library only: `python3 src/simple_reflex_agent.py`
+# runs the six scenarios and writes the logs without installing anything. The one
+# dependency below is for the figures. matplotlib is pinned to the version that
+# drew the committed PNGs so a re-render reproduces them rather than shifting a
+# font metric or a default colour.
+matplotlib==3.5.1

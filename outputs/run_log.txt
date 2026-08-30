@@ -1,0 +1,137 @@
+SIMPLE REFLEX AGENT -- VACUUM WORLD: TEST-RUN LOG
+==========================================================================
+
+1. Two rooms, both dirty, start in A
+------------------------------------
+  step  1 | >[A:*]  [B:*]          | percept A=Dirty  | clean-dirt    -> Suck       | cleaned square A
+  step  2 | >[A:.]  [B:*]          | percept A=Clean  | sweep-right   -> MoveRight  | moved right to B
+  step  3 |  [A:.] >[B:*]          | percept B=Dirty  | clean-dirt    -> Suck       | cleaned square B
+  step  4 |  [A:.] >[B:.]          | percept B=Clean  | task-complete -> Stop       | stopped
+  => COMPLETE: agent reported completion; steps=4, sucks=2, moves=1, score=78
+  => final world:  [A:.] >[B:.]
+
+2. Two rooms, A clean and B dirty, start in A
+---------------------------------------------
+  step  1 | >[A:.]  [B:*]          | percept A=Clean  | sweep-right   -> MoveRight  | moved right to B
+  step  2 |  [A:.] >[B:*]          | percept B=Dirty  | clean-dirt    -> Suck       | cleaned square B
+  step  3 |  [A:.] >[B:.]          | percept B=Clean  | task-complete -> Stop       | stopped
+  => COMPLETE: agent reported completion; steps=3, sucks=1, moves=1, score=79
+  => final world:  [A:.] >[B:.]
+
+3. Two rooms, both clean, start in A
+------------------------------------
+  step  1 | >[A:.]  [B:.]          | percept A=Clean  | task-complete -> Stop       | stopped
+  => COMPLETE: agent reported completion; steps=1, sucks=0, moves=0, score=80
+  => final world: >[A:.]  [B:.]
+
+4. Two rooms, both dirty, start in B (different location)
+---------------------------------------------------------
+  step  1 |  [A:*] >[B:*]          | percept B=Dirty  | clean-dirt    -> Suck       | cleaned square B
+  step  2 |  [A:*] >[B:.]          | percept B=Clean  | turn-at-wall  -> MoveLeft   | moved left to A
+  step  3 | >[A:*]  [B:.]          | percept A=Dirty  | clean-dirt    -> Suck       | cleaned square A
+  step  4 | >[A:.]  [B:.]          | percept A=Clean  | task-complete -> Stop       | stopped
+  => COMPLETE: agent reported completion; steps=4, sucks=2, moves=1, score=78
+  => final world: >[A:.]  [B:.]
+
+5. Four-room corridor, all dirty, start at the left wall
+--------------------------------------------------------
+  step  1 | >[A:*]  [B:*]  [C:*]  [D:*] | percept A=Dirty  | clean-dirt    -> Suck       | cleaned square A
+  step  2 | >[A:.]  [B:*]  [C:*]  [D:*] | percept A=Clean  | sweep-right   -> MoveRight  | moved right to B
+  step  3 |  [A:.] >[B:*]  [C:*]  [D:*] | percept B=Dirty  | clean-dirt    -> Suck       | cleaned square B
+  step  4 |  [A:.] >[B:.]  [C:*]  [D:*] | percept B=Clean  | sweep-right   -> MoveRight  | moved right to C
+  step  5 |  [A:.]  [B:.] >[C:*]  [D:*] | percept C=Dirty  | clean-dirt    -> Suck       | cleaned square C
+  step  6 |  [A:.]  [B:.] >[C:.]  [D:*] | percept C=Clean  | sweep-right   -> MoveRight  | moved right to D
+  step  7 |  [A:.]  [B:.]  [C:.] >[D:*] | percept D=Dirty  | clean-dirt    -> Suck       | cleaned square D
+  step  8 |  [A:.]  [B:.]  [C:.] >[D:.] | percept D=Clean  | task-complete -> Stop       | stopped
+  => COMPLETE: agent reported completion; steps=8, sucks=4, moves=3, score=148
+  => final world:  [A:.]  [B:.]  [C:.] >[D:.]
+
+6. Four-room corridor, dirt only at the far left, start on the right
+--------------------------------------------------------------------
+  step  1 |  [A:*]  [B:.] >[C:.]  [D:.] | percept C=Clean  | sweep-right   -> MoveRight  | moved right to D
+  step  2 |  [A:*]  [B:.]  [C:.] >[D:.] | percept D=Clean  | turn-at-wall  -> MoveLeft   | moved left to C
+  step  3 |  [A:*]  [B:.] >[C:.]  [D:.] | percept C=Clean  | sweep-right   -> MoveRight  | moved right to D
+  step  4 |  [A:*]  [B:.]  [C:.] >[D:.] | percept D=Clean  | turn-at-wall  -> MoveLeft   | moved left to C
+  step  5 |  [A:*]  [B:.] >[C:.]  [D:.] | percept C=Clean  | sweep-right   -> MoveRight  | moved right to D
+  step  6 |  [A:*]  [B:.]  [C:.] >[D:.] | percept D=Clean  | turn-at-wall  -> MoveLeft   | moved left to C
+  step  7 |  [A:*]  [B:.] >[C:.]  [D:.] | percept C=Clean  | sweep-right   -> MoveRight  | moved right to D
+  step  8 |  [A:*]  [B:.]  [C:.] >[D:.] | percept D=Clean  | turn-at-wall  -> MoveLeft   | moved left to C
+  step  9 |  [A:*]  [B:.] >[C:.]  [D:.] | percept C=Clean  | sweep-right   -> MoveRight  | moved right to D
+  step 10 |  [A:*]  [B:.]  [C:.] >[D:.] | percept D=Clean  | turn-at-wall  -> MoveLeft   | moved left to C
+  step 11 |  [A:*]  [B:.] >[C:.]  [D:.] | percept C=Clean  | sweep-right   -> MoveRight  | moved right to D
+  step 12 |  [A:*]  [B:.]  [C:.] >[D:.] | percept D=Clean  | turn-at-wall  -> MoveLeft   | moved left to C
+  step 13 |  [A:*]  [B:.] >[C:.]  [D:.] | percept C=Clean  | sweep-right   -> MoveRight  | moved right to D
+  step 14 |  [A:*]  [B:.]  [C:.] >[D:.] | percept D=Clean  | turn-at-wall  -> MoveLeft   | moved left to C
+  step 15 |  [A:*]  [B:.] >[C:.]  [D:.] | percept C=Clean  | sweep-right   -> MoveRight  | moved right to D
+  step 16 |  [A:*]  [B:.]  [C:.] >[D:.] | percept D=Clean  | turn-at-wall  -> MoveLeft   | moved left to C
+  step 17 |  [A:*]  [B:.] >[C:.]  [D:.] | percept C=Clean  | sweep-right   -> MoveRight  | moved right to D
+  step 18 |  [A:*]  [B:.]  [C:.] >[D:.] | percept D=Clean  | turn-at-wall  -> MoveLeft   | moved left to C
+  step 19 |  [A:*]  [B:.] >[C:.]  [D:.] | percept C=Clean  | sweep-right   -> MoveRight  | moved right to D
+  step 20 |  [A:*]  [B:.]  [C:.] >[D:.] | percept D=Clean  | turn-at-wall  -> MoveLeft   | moved left to C
+  step 21 |  [A:*]  [B:.] >[C:.]  [D:.] | percept C=Clean  | sweep-right   -> MoveRight  | moved right to D
+  step 22 |  [A:*]  [B:.]  [C:.] >[D:.] | percept D=Clean  | turn-at-wall  -> MoveLeft   | moved left to C
+  step 23 |  [A:*]  [B:.] >[C:.]  [D:.] | percept C=Clean  | sweep-right   -> MoveRight  | moved right to D
+  step 24 |  [A:*]  [B:.]  [C:.] >[D:.] | percept D=Clean  | turn-at-wall  -> MoveLeft   | moved left to C
+  step 25 |  [A:*]  [B:.] >[C:.]  [D:.] | percept C=Clean  | sweep-right   -> MoveRight  | moved right to D
+  step 26 |  [A:*]  [B:.]  [C:.] >[D:.] | percept D=Clean  | turn-at-wall  -> MoveLeft   | moved left to C
+  step 27 |  [A:*]  [B:.] >[C:.]  [D:.] | percept C=Clean  | sweep-right   -> MoveRight  | moved right to D
+  step 28 |  [A:*]  [B:.]  [C:.] >[D:.] | percept D=Clean  | turn-at-wall  -> MoveLeft   | moved left to C
+  step 29 |  [A:*]  [B:.] >[C:.]  [D:.] | percept C=Clean  | sweep-right   -> MoveRight  | moved right to D
+  step 30 |  [A:*]  [B:.]  [C:.] >[D:.] | percept D=Clean  | turn-at-wall  -> MoveLeft   | moved left to C
+  step 31 |  [A:*]  [B:.] >[C:.]  [D:.] | percept C=Clean  | sweep-right   -> MoveRight  | moved right to D
+  step 32 |  [A:*]  [B:.]  [C:.] >[D:.] | percept D=Clean  | turn-at-wall  -> MoveLeft   | moved left to C
+  step 33 |  [A:*]  [B:.] >[C:.]  [D:.] | percept C=Clean  | sweep-right   -> MoveRight  | moved right to D
+  step 34 |  [A:*]  [B:.]  [C:.] >[D:.] | percept D=Clean  | turn-at-wall  -> MoveLeft   | moved left to C
+  step 35 |  [A:*]  [B:.] >[C:.]  [D:.] | percept C=Clean  | sweep-right   -> MoveRight  | moved right to D
+  step 36 |  [A:*]  [B:.]  [C:.] >[D:.] | percept D=Clean  | turn-at-wall  -> MoveLeft   | moved left to C
+  step 37 |  [A:*]  [B:.] >[C:.]  [D:.] | percept C=Clean  | sweep-right   -> MoveRight  | moved right to D
+  step 38 |  [A:*]  [B:.]  [C:.] >[D:.] | percept D=Clean  | turn-at-wall  -> MoveLeft   | moved left to C
+  step 39 |  [A:*]  [B:.] >[C:.]  [D:.] | percept C=Clean  | sweep-right   -> MoveRight  | moved right to D
+  step 40 |  [A:*]  [B:.]  [C:.] >[D:.] | percept D=Clean  | turn-at-wall  -> MoveLeft   | moved left to C
+  => INCOMPLETE: step budget exhausted; steps=40, sucks=0, moves=40, score=120
+  => final world:  [A:*]  [B:.] >[C:.]  [D:.]
+
+7. Strictly local agent on a clean two-room world
+-------------------------------------------------
+  step  1 | >[A:.]  [B:.]          | percept A=Clean  | sweep-right   -> MoveRight  | moved right to B
+  step  2 |  [A:.] >[B:.]          | percept B=Clean  | turn-at-wall  -> MoveLeft   | moved left to A
+  step  3 | >[A:.]  [B:.]          | percept A=Clean  | sweep-right   -> MoveRight  | moved right to B
+  step  4 |  [A:.] >[B:.]          | percept B=Clean  | turn-at-wall  -> MoveLeft   | moved left to A
+  step  5 | >[A:.]  [B:.]          | percept A=Clean  | sweep-right   -> MoveRight  | moved right to B
+  step  6 |  [A:.] >[B:.]          | percept B=Clean  | turn-at-wall  -> MoveLeft   | moved left to A
+  step  7 | >[A:.]  [B:.]          | percept A=Clean  | sweep-right   -> MoveRight  | moved right to B
+  step  8 |  [A:.] >[B:.]          | percept B=Clean  | turn-at-wall  -> MoveLeft   | moved left to A
+  step  9 | >[A:.]  [B:.]          | percept A=Clean  | sweep-right   -> MoveRight  | moved right to B
+  step 10 |  [A:.] >[B:.]          | percept B=Clean  | turn-at-wall  -> MoveLeft   | moved left to A
+  step 11 | >[A:.]  [B:.]          | percept A=Clean  | sweep-right   -> MoveRight  | moved right to B
+  step 12 |  [A:.] >[B:.]          | percept B=Clean  | turn-at-wall  -> MoveLeft   | moved left to A
+  step 13 | >[A:.]  [B:.]          | percept A=Clean  | sweep-right   -> MoveRight  | moved right to B
+  step 14 |  [A:.] >[B:.]          | percept B=Clean  | turn-at-wall  -> MoveLeft   | moved left to A
+  step 15 | >[A:.]  [B:.]          | percept A=Clean  | sweep-right   -> MoveRight  | moved right to B
+  step 16 |  [A:.] >[B:.]          | percept B=Clean  | turn-at-wall  -> MoveLeft   | moved left to A
+  step 17 | >[A:.]  [B:.]          | percept A=Clean  | sweep-right   -> MoveRight  | moved right to B
+  step 18 |  [A:.] >[B:.]          | percept B=Clean  | turn-at-wall  -> MoveLeft   | moved left to A
+  step 19 | >[A:.]  [B:.]          | percept A=Clean  | sweep-right   -> MoveRight  | moved right to B
+  step 20 |  [A:.] >[B:.]          | percept B=Clean  | turn-at-wall  -> MoveLeft   | moved left to A
+  step 21 | >[A:.]  [B:.]          | percept A=Clean  | sweep-right   -> MoveRight  | moved right to B
+  step 22 |  [A:.] >[B:.]          | percept B=Clean  | turn-at-wall  -> MoveLeft   | moved left to A
+  step 23 | >[A:.]  [B:.]          | percept A=Clean  | sweep-right   -> MoveRight  | moved right to B
+  step 24 |  [A:.] >[B:.]          | percept B=Clean  | turn-at-wall  -> MoveLeft   | moved left to A
+  step 25 | >[A:.]  [B:.]          | percept A=Clean  | sweep-right   -> MoveRight  | moved right to B
+  step 26 |  [A:.] >[B:.]          | percept B=Clean  | turn-at-wall  -> MoveLeft   | moved left to A
+  step 27 | >[A:.]  [B:.]          | percept A=Clean  | sweep-right   -> MoveRight  | moved right to B
+  step 28 |  [A:.] >[B:.]          | percept B=Clean  | turn-at-wall  -> MoveLeft   | moved left to A
+  step 29 | >[A:.]  [B:.]          | percept A=Clean  | sweep-right   -> MoveRight  | moved right to B
+  step 30 |  [A:.] >[B:.]          | percept B=Clean  | turn-at-wall  -> MoveLeft   | moved left to A
+  step 31 | >[A:.]  [B:.]          | percept A=Clean  | sweep-right   -> MoveRight  | moved right to B
+  step 32 |  [A:.] >[B:.]          | percept B=Clean  | turn-at-wall  -> MoveLeft   | moved left to A
+  step 33 | >[A:.]  [B:.]          | percept A=Clean  | sweep-right   -> MoveRight  | moved right to B
+  step 34 |  [A:.] >[B:.]          | percept B=Clean  | turn-at-wall  -> MoveLeft   | moved left to A
+  step 35 | >[A:.]  [B:.]          | percept A=Clean  | sweep-right   -> MoveRight  | moved right to B
+  step 36 |  [A:.] >[B:.]          | percept B=Clean  | turn-at-wall  -> MoveLeft   | moved left to A
+  step 37 | >[A:.]  [B:.]          | percept A=Clean  | sweep-right   -> MoveRight  | moved right to B
+  step 38 |  [A:.] >[B:.]          | percept B=Clean  | turn-at-wall  -> MoveLeft   | moved left to A
+  step 39 | >[A:.]  [B:.]          | percept A=Clean  | sweep-right   -> MoveRight  | moved right to B
+  step 40 |  [A:.] >[B:.]          | percept B=Clean  | turn-at-wall  -> MoveLeft   | moved left to A
+  => NOT HALTED: step budget exhausted; steps=40, sucks=0, moves=40, score=80
+  => final world: >[A:.]  [B:.]

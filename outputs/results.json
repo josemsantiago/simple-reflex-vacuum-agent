@@ -1,0 +1,1226 @@
+{
+  "summary": {
+    "rules": [
+      {
+        "name": "task-complete",
+        "action": "Stop",
+        "description": "Every square is clean: report completion and halt."
+      },
+      {
+        "name": "clean-dirt",
+        "action": "Suck",
+        "description": "Current square is dirty: suck up the dirt."
+      },
+      {
+        "name": "sweep-right",
+        "action": "MoveRight",
+        "description": "Current square is clean and a square lies to the right: move right to look for dirt."
+      },
+      {
+        "name": "turn-at-wall",
+        "action": "MoveLeft",
+        "description": "Current square is clean and this is the rightmost square: move left."
+      }
+    ],
+    "scenarios": {
+      "1. Two rooms, both dirty, start in A": {
+        "squares": 2,
+        "initial_dirty": 2,
+        "steps_taken": 4,
+        "suck_actions": 2,
+        "move_actions": 1,
+        "world_clean": true,
+        "agent_halted": true,
+        "status": "COMPLETE",
+        "stop_reason": "agent reported completion",
+        "performance_score": 78,
+        "final_state": " [A:.] >[B:.]"
+      },
+      "2. Two rooms, A clean and B dirty, start in A": {
+        "squares": 2,
+        "initial_dirty": 1,
+        "steps_taken": 3,
+        "suck_actions": 1,
+        "move_actions": 1,
+        "world_clean": true,
+        "agent_halted": true,
+        "status": "COMPLETE",
+        "stop_reason": "agent reported completion",
+        "performance_score": 79,
+        "final_state": " [A:.] >[B:.]"
+      },
+      "3. Two rooms, both clean, start in A": {
+        "squares": 2,
+        "initial_dirty": 0,
+        "steps_taken": 1,
+        "suck_actions": 0,
+        "move_actions": 0,
+        "world_clean": true,
+        "agent_halted": true,
+        "status": "COMPLETE",
+        "stop_reason": "agent reported completion",
+        "performance_score": 80,
+        "final_state": ">[A:.]  [B:.]"
+      },
+      "4. Two rooms, both dirty, start in B (different location)": {
+        "squares": 2,
+        "initial_dirty": 2,
+        "steps_taken": 4,
+        "suck_actions": 2,
+        "move_actions": 1,
+        "world_clean": true,
+        "agent_halted": true,
+        "status": "COMPLETE",
+        "stop_reason": "agent reported completion",
+        "performance_score": 78,
+        "final_state": ">[A:.]  [B:.]"
+      },
+      "5. Four-room corridor, all dirty, start at the left wall": {
+        "squares": 4,
+        "initial_dirty": 4,
+        "steps_taken": 8,
+        "suck_actions": 4,
+        "move_actions": 3,
+        "world_clean": true,
+        "agent_halted": true,
+        "status": "COMPLETE",
+        "stop_reason": "agent reported completion",
+        "performance_score": 148,
+        "final_state": " [A:.]  [B:.]  [C:.] >[D:.]"
+      },
+      "6. Four-room corridor, dirt only at the far left, start on the right": {
+        "squares": 4,
+        "initial_dirty": 1,
+        "steps_taken": 40,
+        "suck_actions": 0,
+        "move_actions": 40,
+        "world_clean": false,
+        "agent_halted": false,
+        "status": "INCOMPLETE",
+        "stop_reason": "step budget exhausted",
+        "performance_score": 120,
+        "final_state": " [A:*]  [B:.] >[C:.]  [D:.]"
+      },
+      "7. Strictly local agent on a clean two-room world": {
+        "squares": 2,
+        "initial_dirty": 0,
+        "steps_taken": 40,
+        "suck_actions": 0,
+        "move_actions": 40,
+        "world_clean": true,
+        "agent_halted": false,
+        "status": "NOT HALTED",
+        "stop_reason": "step budget exhausted",
+        "performance_score": 80,
+        "final_state": ">[A:.]  [B:.]"
+      }
+    }
+  },
+  "runs": {
+    "1. Two rooms, both dirty, start in A": {
+      "squares": 2,
+      "initial_dirty": 2,
+      "steps_taken": 4,
+      "suck_actions": 2,
+      "move_actions": 1,
+      "world_clean": true,
+      "agent_halted": true,
+      "status": "COMPLETE",
+      "stop_reason": "agent reported completion",
+      "performance_score": 78,
+      "final_state": " [A:.] >[B:.]",
+      "trace": [
+        {
+          "step": 1,
+          "location": "A",
+          "status": "Dirty",
+          "all_clean": false,
+          "rule": "clean-dirt",
+          "action": "Suck",
+          "world_before": ">[A:*]  [B:*]",
+          "outcome": "cleaned square A"
+        },
+        {
+          "step": 2,
+          "location": "A",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "sweep-right",
+          "action": "MoveRight",
+          "world_before": ">[A:.]  [B:*]",
+          "outcome": "moved right to B"
+        },
+        {
+          "step": 3,
+          "location": "B",
+          "status": "Dirty",
+          "all_clean": false,
+          "rule": "clean-dirt",
+          "action": "Suck",
+          "world_before": " [A:.] >[B:*]",
+          "outcome": "cleaned square B"
+        },
+        {
+          "step": 4,
+          "location": "B",
+          "status": "Clean",
+          "all_clean": true,
+          "rule": "task-complete",
+          "action": "Stop",
+          "world_before": " [A:.] >[B:.]",
+          "outcome": "stopped"
+        }
+      ]
+    },
+    "2. Two rooms, A clean and B dirty, start in A": {
+      "squares": 2,
+      "initial_dirty": 1,
+      "steps_taken": 3,
+      "suck_actions": 1,
+      "move_actions": 1,
+      "world_clean": true,
+      "agent_halted": true,
+      "status": "COMPLETE",
+      "stop_reason": "agent reported completion",
+      "performance_score": 79,
+      "final_state": " [A:.] >[B:.]",
+      "trace": [
+        {
+          "step": 1,
+          "location": "A",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "sweep-right",
+          "action": "MoveRight",
+          "world_before": ">[A:.]  [B:*]",
+          "outcome": "moved right to B"
+        },
+        {
+          "step": 2,
+          "location": "B",
+          "status": "Dirty",
+          "all_clean": false,
+          "rule": "clean-dirt",
+          "action": "Suck",
+          "world_before": " [A:.] >[B:*]",
+          "outcome": "cleaned square B"
+        },
+        {
+          "step": 3,
+          "location": "B",
+          "status": "Clean",
+          "all_clean": true,
+          "rule": "task-complete",
+          "action": "Stop",
+          "world_before": " [A:.] >[B:.]",
+          "outcome": "stopped"
+        }
+      ]
+    },
+    "3. Two rooms, both clean, start in A": {
+      "squares": 2,
+      "initial_dirty": 0,
+      "steps_taken": 1,
+      "suck_actions": 0,
+      "move_actions": 0,
+      "world_clean": true,
+      "agent_halted": true,
+      "status": "COMPLETE",
+      "stop_reason": "agent reported completion",
+      "performance_score": 80,
+      "final_state": ">[A:.]  [B:.]",
+      "trace": [
+        {
+          "step": 1,
+          "location": "A",
+          "status": "Clean",
+          "all_clean": true,
+          "rule": "task-complete",
+          "action": "Stop",
+          "world_before": ">[A:.]  [B:.]",
+          "outcome": "stopped"
+        }
+      ]
+    },
+    "4. Two rooms, both dirty, start in B (different location)": {
+      "squares": 2,
+      "initial_dirty": 2,
+      "steps_taken": 4,
+      "suck_actions": 2,
+      "move_actions": 1,
+      "world_clean": true,
+      "agent_halted": true,
+      "status": "COMPLETE",
+      "stop_reason": "agent reported completion",
+      "performance_score": 78,
+      "final_state": ">[A:.]  [B:.]",
+      "trace": [
+        {
+          "step": 1,
+          "location": "B",
+          "status": "Dirty",
+          "all_clean": false,
+          "rule": "clean-dirt",
+          "action": "Suck",
+          "world_before": " [A:*] >[B:*]",
+          "outcome": "cleaned square B"
+        },
+        {
+          "step": 2,
+          "location": "B",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "turn-at-wall",
+          "action": "MoveLeft",
+          "world_before": " [A:*] >[B:.]",
+          "outcome": "moved left to A"
+        },
+        {
+          "step": 3,
+          "location": "A",
+          "status": "Dirty",
+          "all_clean": false,
+          "rule": "clean-dirt",
+          "action": "Suck",
+          "world_before": ">[A:*]  [B:.]",
+          "outcome": "cleaned square A"
+        },
+        {
+          "step": 4,
+          "location": "A",
+          "status": "Clean",
+          "all_clean": true,
+          "rule": "task-complete",
+          "action": "Stop",
+          "world_before": ">[A:.]  [B:.]",
+          "outcome": "stopped"
+        }
+      ]
+    },
+    "5. Four-room corridor, all dirty, start at the left wall": {
+      "squares": 4,
+      "initial_dirty": 4,
+      "steps_taken": 8,
+      "suck_actions": 4,
+      "move_actions": 3,
+      "world_clean": true,
+      "agent_halted": true,
+      "status": "COMPLETE",
+      "stop_reason": "agent reported completion",
+      "performance_score": 148,
+      "final_state": " [A:.]  [B:.]  [C:.] >[D:.]",
+      "trace": [
+        {
+          "step": 1,
+          "location": "A",
+          "status": "Dirty",
+          "all_clean": false,
+          "rule": "clean-dirt",
+          "action": "Suck",
+          "world_before": ">[A:*]  [B:*]  [C:*]  [D:*]",
+          "outcome": "cleaned square A"
+        },
+        {
+          "step": 2,
+          "location": "A",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "sweep-right",
+          "action": "MoveRight",
+          "world_before": ">[A:.]  [B:*]  [C:*]  [D:*]",
+          "outcome": "moved right to B"
+        },
+        {
+          "step": 3,
+          "location": "B",
+          "status": "Dirty",
+          "all_clean": false,
+          "rule": "clean-dirt",
+          "action": "Suck",
+          "world_before": " [A:.] >[B:*]  [C:*]  [D:*]",
+          "outcome": "cleaned square B"
+        },
+        {
+          "step": 4,
+          "location": "B",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "sweep-right",
+          "action": "MoveRight",
+          "world_before": " [A:.] >[B:.]  [C:*]  [D:*]",
+          "outcome": "moved right to C"
+        },
+        {
+          "step": 5,
+          "location": "C",
+          "status": "Dirty",
+          "all_clean": false,
+          "rule": "clean-dirt",
+          "action": "Suck",
+          "world_before": " [A:.]  [B:.] >[C:*]  [D:*]",
+          "outcome": "cleaned square C"
+        },
+        {
+          "step": 6,
+          "location": "C",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "sweep-right",
+          "action": "MoveRight",
+          "world_before": " [A:.]  [B:.] >[C:.]  [D:*]",
+          "outcome": "moved right to D"
+        },
+        {
+          "step": 7,
+          "location": "D",
+          "status": "Dirty",
+          "all_clean": false,
+          "rule": "clean-dirt",
+          "action": "Suck",
+          "world_before": " [A:.]  [B:.]  [C:.] >[D:*]",
+          "outcome": "cleaned square D"
+        },
+        {
+          "step": 8,
+          "location": "D",
+          "status": "Clean",
+          "all_clean": true,
+          "rule": "task-complete",
+          "action": "Stop",
+          "world_before": " [A:.]  [B:.]  [C:.] >[D:.]",
+          "outcome": "stopped"
+        }
+      ]
+    },
+    "6. Four-room corridor, dirt only at the far left, start on the right": {
+      "squares": 4,
+      "initial_dirty": 1,
+      "steps_taken": 40,
+      "suck_actions": 0,
+      "move_actions": 40,
+      "world_clean": false,
+      "agent_halted": false,
+      "status": "INCOMPLETE",
+      "stop_reason": "step budget exhausted",
+      "performance_score": 120,
+      "final_state": " [A:*]  [B:.] >[C:.]  [D:.]",
+      "trace": [
+        {
+          "step": 1,
+          "location": "C",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "sweep-right",
+          "action": "MoveRight",
+          "world_before": " [A:*]  [B:.] >[C:.]  [D:.]",
+          "outcome": "moved right to D"
+        },
+        {
+          "step": 2,
+          "location": "D",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "turn-at-wall",
+          "action": "MoveLeft",
+          "world_before": " [A:*]  [B:.]  [C:.] >[D:.]",
+          "outcome": "moved left to C"
+        },
+        {
+          "step": 3,
+          "location": "C",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "sweep-right",
+          "action": "MoveRight",
+          "world_before": " [A:*]  [B:.] >[C:.]  [D:.]",
+          "outcome": "moved right to D"
+        },
+        {
+          "step": 4,
+          "location": "D",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "turn-at-wall",
+          "action": "MoveLeft",
+          "world_before": " [A:*]  [B:.]  [C:.] >[D:.]",
+          "outcome": "moved left to C"
+        },
+        {
+          "step": 5,
+          "location": "C",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "sweep-right",
+          "action": "MoveRight",
+          "world_before": " [A:*]  [B:.] >[C:.]  [D:.]",
+          "outcome": "moved right to D"
+        },
+        {
+          "step": 6,
+          "location": "D",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "turn-at-wall",
+          "action": "MoveLeft",
+          "world_before": " [A:*]  [B:.]  [C:.] >[D:.]",
+          "outcome": "moved left to C"
+        },
+        {
+          "step": 7,
+          "location": "C",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "sweep-right",
+          "action": "MoveRight",
+          "world_before": " [A:*]  [B:.] >[C:.]  [D:.]",
+          "outcome": "moved right to D"
+        },
+        {
+          "step": 8,
+          "location": "D",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "turn-at-wall",
+          "action": "MoveLeft",
+          "world_before": " [A:*]  [B:.]  [C:.] >[D:.]",
+          "outcome": "moved left to C"
+        },
+        {
+          "step": 9,
+          "location": "C",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "sweep-right",
+          "action": "MoveRight",
+          "world_before": " [A:*]  [B:.] >[C:.]  [D:.]",
+          "outcome": "moved right to D"
+        },
+        {
+          "step": 10,
+          "location": "D",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "turn-at-wall",
+          "action": "MoveLeft",
+          "world_before": " [A:*]  [B:.]  [C:.] >[D:.]",
+          "outcome": "moved left to C"
+        },
+        {
+          "step": 11,
+          "location": "C",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "sweep-right",
+          "action": "MoveRight",
+          "world_before": " [A:*]  [B:.] >[C:.]  [D:.]",
+          "outcome": "moved right to D"
+        },
+        {
+          "step": 12,
+          "location": "D",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "turn-at-wall",
+          "action": "MoveLeft",
+          "world_before": " [A:*]  [B:.]  [C:.] >[D:.]",
+          "outcome": "moved left to C"
+        },
+        {
+          "step": 13,
+          "location": "C",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "sweep-right",
+          "action": "MoveRight",
+          "world_before": " [A:*]  [B:.] >[C:.]  [D:.]",
+          "outcome": "moved right to D"
+        },
+        {
+          "step": 14,
+          "location": "D",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "turn-at-wall",
+          "action": "MoveLeft",
+          "world_before": " [A:*]  [B:.]  [C:.] >[D:.]",
+          "outcome": "moved left to C"
+        },
+        {
+          "step": 15,
+          "location": "C",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "sweep-right",
+          "action": "MoveRight",
+          "world_before": " [A:*]  [B:.] >[C:.]  [D:.]",
+          "outcome": "moved right to D"
+        },
+        {
+          "step": 16,
+          "location": "D",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "turn-at-wall",
+          "action": "MoveLeft",
+          "world_before": " [A:*]  [B:.]  [C:.] >[D:.]",
+          "outcome": "moved left to C"
+        },
+        {
+          "step": 17,
+          "location": "C",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "sweep-right",
+          "action": "MoveRight",
+          "world_before": " [A:*]  [B:.] >[C:.]  [D:.]",
+          "outcome": "moved right to D"
+        },
+        {
+          "step": 18,
+          "location": "D",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "turn-at-wall",
+          "action": "MoveLeft",
+          "world_before": " [A:*]  [B:.]  [C:.] >[D:.]",
+          "outcome": "moved left to C"
+        },
+        {
+          "step": 19,
+          "location": "C",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "sweep-right",
+          "action": "MoveRight",
+          "world_before": " [A:*]  [B:.] >[C:.]  [D:.]",
+          "outcome": "moved right to D"
+        },
+        {
+          "step": 20,
+          "location": "D",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "turn-at-wall",
+          "action": "MoveLeft",
+          "world_before": " [A:*]  [B:.]  [C:.] >[D:.]",
+          "outcome": "moved left to C"
+        },
+        {
+          "step": 21,
+          "location": "C",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "sweep-right",
+          "action": "MoveRight",
+          "world_before": " [A:*]  [B:.] >[C:.]  [D:.]",
+          "outcome": "moved right to D"
+        },
+        {
+          "step": 22,
+          "location": "D",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "turn-at-wall",
+          "action": "MoveLeft",
+          "world_before": " [A:*]  [B:.]  [C:.] >[D:.]",
+          "outcome": "moved left to C"
+        },
+        {
+          "step": 23,
+          "location": "C",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "sweep-right",
+          "action": "MoveRight",
+          "world_before": " [A:*]  [B:.] >[C:.]  [D:.]",
+          "outcome": "moved right to D"
+        },
+        {
+          "step": 24,
+          "location": "D",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "turn-at-wall",
+          "action": "MoveLeft",
+          "world_before": " [A:*]  [B:.]  [C:.] >[D:.]",
+          "outcome": "moved left to C"
+        },
+        {
+          "step": 25,
+          "location": "C",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "sweep-right",
+          "action": "MoveRight",
+          "world_before": " [A:*]  [B:.] >[C:.]  [D:.]",
+          "outcome": "moved right to D"
+        },
+        {
+          "step": 26,
+          "location": "D",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "turn-at-wall",
+          "action": "MoveLeft",
+          "world_before": " [A:*]  [B:.]  [C:.] >[D:.]",
+          "outcome": "moved left to C"
+        },
+        {
+          "step": 27,
+          "location": "C",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "sweep-right",
+          "action": "MoveRight",
+          "world_before": " [A:*]  [B:.] >[C:.]  [D:.]",
+          "outcome": "moved right to D"
+        },
+        {
+          "step": 28,
+          "location": "D",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "turn-at-wall",
+          "action": "MoveLeft",
+          "world_before": " [A:*]  [B:.]  [C:.] >[D:.]",
+          "outcome": "moved left to C"
+        },
+        {
+          "step": 29,
+          "location": "C",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "sweep-right",
+          "action": "MoveRight",
+          "world_before": " [A:*]  [B:.] >[C:.]  [D:.]",
+          "outcome": "moved right to D"
+        },
+        {
+          "step": 30,
+          "location": "D",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "turn-at-wall",
+          "action": "MoveLeft",
+          "world_before": " [A:*]  [B:.]  [C:.] >[D:.]",
+          "outcome": "moved left to C"
+        },
+        {
+          "step": 31,
+          "location": "C",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "sweep-right",
+          "action": "MoveRight",
+          "world_before": " [A:*]  [B:.] >[C:.]  [D:.]",
+          "outcome": "moved right to D"
+        },
+        {
+          "step": 32,
+          "location": "D",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "turn-at-wall",
+          "action": "MoveLeft",
+          "world_before": " [A:*]  [B:.]  [C:.] >[D:.]",
+          "outcome": "moved left to C"
+        },
+        {
+          "step": 33,
+          "location": "C",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "sweep-right",
+          "action": "MoveRight",
+          "world_before": " [A:*]  [B:.] >[C:.]  [D:.]",
+          "outcome": "moved right to D"
+        },
+        {
+          "step": 34,
+          "location": "D",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "turn-at-wall",
+          "action": "MoveLeft",
+          "world_before": " [A:*]  [B:.]  [C:.] >[D:.]",
+          "outcome": "moved left to C"
+        },
+        {
+          "step": 35,
+          "location": "C",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "sweep-right",
+          "action": "MoveRight",
+          "world_before": " [A:*]  [B:.] >[C:.]  [D:.]",
+          "outcome": "moved right to D"
+        },
+        {
+          "step": 36,
+          "location": "D",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "turn-at-wall",
+          "action": "MoveLeft",
+          "world_before": " [A:*]  [B:.]  [C:.] >[D:.]",
+          "outcome": "moved left to C"
+        },
+        {
+          "step": 37,
+          "location": "C",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "sweep-right",
+          "action": "MoveRight",
+          "world_before": " [A:*]  [B:.] >[C:.]  [D:.]",
+          "outcome": "moved right to D"
+        },
+        {
+          "step": 38,
+          "location": "D",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "turn-at-wall",
+          "action": "MoveLeft",
+          "world_before": " [A:*]  [B:.]  [C:.] >[D:.]",
+          "outcome": "moved left to C"
+        },
+        {
+          "step": 39,
+          "location": "C",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "sweep-right",
+          "action": "MoveRight",
+          "world_before": " [A:*]  [B:.] >[C:.]  [D:.]",
+          "outcome": "moved right to D"
+        },
+        {
+          "step": 40,
+          "location": "D",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "turn-at-wall",
+          "action": "MoveLeft",
+          "world_before": " [A:*]  [B:.]  [C:.] >[D:.]",
+          "outcome": "moved left to C"
+        }
+      ]
+    },
+    "7. Strictly local agent on a clean two-room world": {
+      "squares": 2,
+      "initial_dirty": 0,
+      "steps_taken": 40,
+      "suck_actions": 0,
+      "move_actions": 40,
+      "world_clean": true,
+      "agent_halted": false,
+      "status": "NOT HALTED",
+      "stop_reason": "step budget exhausted",
+      "performance_score": 80,
+      "final_state": ">[A:.]  [B:.]",
+      "trace": [
+        {
+          "step": 1,
+          "location": "A",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "sweep-right",
+          "action": "MoveRight",
+          "world_before": ">[A:.]  [B:.]",
+          "outcome": "moved right to B"
+        },
+        {
+          "step": 2,
+          "location": "B",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "turn-at-wall",
+          "action": "MoveLeft",
+          "world_before": " [A:.] >[B:.]",
+          "outcome": "moved left to A"
+        },
+        {
+          "step": 3,
+          "location": "A",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "sweep-right",
+          "action": "MoveRight",
+          "world_before": ">[A:.]  [B:.]",
+          "outcome": "moved right to B"
+        },
+        {
+          "step": 4,
+          "location": "B",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "turn-at-wall",
+          "action": "MoveLeft",
+          "world_before": " [A:.] >[B:.]",
+          "outcome": "moved left to A"
+        },
+        {
+          "step": 5,
+          "location": "A",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "sweep-right",
+          "action": "MoveRight",
+          "world_before": ">[A:.]  [B:.]",
+          "outcome": "moved right to B"
+        },
+        {
+          "step": 6,
+          "location": "B",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "turn-at-wall",
+          "action": "MoveLeft",
+          "world_before": " [A:.] >[B:.]",
+          "outcome": "moved left to A"
+        },
+        {
+          "step": 7,
+          "location": "A",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "sweep-right",
+          "action": "MoveRight",
+          "world_before": ">[A:.]  [B:.]",
+          "outcome": "moved right to B"
+        },
+        {
+          "step": 8,
+          "location": "B",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "turn-at-wall",
+          "action": "MoveLeft",
+          "world_before": " [A:.] >[B:.]",
+          "outcome": "moved left to A"
+        },
+        {
+          "step": 9,
+          "location": "A",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "sweep-right",
+          "action": "MoveRight",
+          "world_before": ">[A:.]  [B:.]",
+          "outcome": "moved right to B"
+        },
+        {
+          "step": 10,
+          "location": "B",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "turn-at-wall",
+          "action": "MoveLeft",
+          "world_before": " [A:.] >[B:.]",
+          "outcome": "moved left to A"
+        },
+        {
+          "step": 11,
+          "location": "A",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "sweep-right",
+          "action": "MoveRight",
+          "world_before": ">[A:.]  [B:.]",
+          "outcome": "moved right to B"
+        },
+        {
+          "step": 12,
+          "location": "B",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "turn-at-wall",
+          "action": "MoveLeft",
+          "world_before": " [A:.] >[B:.]",
+          "outcome": "moved left to A"
+        },
+        {
+          "step": 13,
+          "location": "A",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "sweep-right",
+          "action": "MoveRight",
+          "world_before": ">[A:.]  [B:.]",
+          "outcome": "moved right to B"
+        },
+        {
+          "step": 14,
+          "location": "B",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "turn-at-wall",
+          "action": "MoveLeft",
+          "world_before": " [A:.] >[B:.]",
+          "outcome": "moved left to A"
+        },
+        {
+          "step": 15,
+          "location": "A",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "sweep-right",
+          "action": "MoveRight",
+          "world_before": ">[A:.]  [B:.]",
+          "outcome": "moved right to B"
+        },
+        {
+          "step": 16,
+          "location": "B",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "turn-at-wall",
+          "action": "MoveLeft",
+          "world_before": " [A:.] >[B:.]",
+          "outcome": "moved left to A"
+        },
+        {
+          "step": 17,
+          "location": "A",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "sweep-right",
+          "action": "MoveRight",
+          "world_before": ">[A:.]  [B:.]",
+          "outcome": "moved right to B"
+        },
+        {
+          "step": 18,
+          "location": "B",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "turn-at-wall",
+          "action": "MoveLeft",
+          "world_before": " [A:.] >[B:.]",
+          "outcome": "moved left to A"
+        },
+        {
+          "step": 19,
+          "location": "A",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "sweep-right",
+          "action": "MoveRight",
+          "world_before": ">[A:.]  [B:.]",
+          "outcome": "moved right to B"
+        },
+        {
+          "step": 20,
+          "location": "B",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "turn-at-wall",
+          "action": "MoveLeft",
+          "world_before": " [A:.] >[B:.]",
+          "outcome": "moved left to A"
+        },
+        {
+          "step": 21,
+          "location": "A",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "sweep-right",
+          "action": "MoveRight",
+          "world_before": ">[A:.]  [B:.]",
+          "outcome": "moved right to B"
+        },
+        {
+          "step": 22,
+          "location": "B",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "turn-at-wall",
+          "action": "MoveLeft",
+          "world_before": " [A:.] >[B:.]",
+          "outcome": "moved left to A"
+        },
+        {
+          "step": 23,
+          "location": "A",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "sweep-right",
+          "action": "MoveRight",
+          "world_before": ">[A:.]  [B:.]",
+          "outcome": "moved right to B"
+        },
+        {
+          "step": 24,
+          "location": "B",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "turn-at-wall",
+          "action": "MoveLeft",
+          "world_before": " [A:.] >[B:.]",
+          "outcome": "moved left to A"
+        },
+        {
+          "step": 25,
+          "location": "A",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "sweep-right",
+          "action": "MoveRight",
+          "world_before": ">[A:.]  [B:.]",
+          "outcome": "moved right to B"
+        },
+        {
+          "step": 26,
+          "location": "B",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "turn-at-wall",
+          "action": "MoveLeft",
+          "world_before": " [A:.] >[B:.]",
+          "outcome": "moved left to A"
+        },
+        {
+          "step": 27,
+          "location": "A",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "sweep-right",
+          "action": "MoveRight",
+          "world_before": ">[A:.]  [B:.]",
+          "outcome": "moved right to B"
+        },
+        {
+          "step": 28,
+          "location": "B",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "turn-at-wall",
+          "action": "MoveLeft",
+          "world_before": " [A:.] >[B:.]",
+          "outcome": "moved left to A"
+        },
+        {
+          "step": 29,
+          "location": "A",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "sweep-right",
+          "action": "MoveRight",
+          "world_before": ">[A:.]  [B:.]",
+          "outcome": "moved right to B"
+        },
+        {
+          "step": 30,
+          "location": "B",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "turn-at-wall",
+          "action": "MoveLeft",
+          "world_before": " [A:.] >[B:.]",
+          "outcome": "moved left to A"
+        },
+        {
+          "step": 31,
+          "location": "A",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "sweep-right",
+          "action": "MoveRight",
+          "world_before": ">[A:.]  [B:.]",
+          "outcome": "moved right to B"
+        },
+        {
+          "step": 32,
+          "location": "B",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "turn-at-wall",
+          "action": "MoveLeft",
+          "world_before": " [A:.] >[B:.]",
+          "outcome": "moved left to A"
+        },
+        {
+          "step": 33,
+          "location": "A",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "sweep-right",
+          "action": "MoveRight",
+          "world_before": ">[A:.]  [B:.]",
+          "outcome": "moved right to B"
+        },
+        {
+          "step": 34,
+          "location": "B",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "turn-at-wall",
+          "action": "MoveLeft",
+          "world_before": " [A:.] >[B:.]",
+          "outcome": "moved left to A"
+        },
+        {
+          "step": 35,
+          "location": "A",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "sweep-right",
+          "action": "MoveRight",
+          "world_before": ">[A:.]  [B:.]",
+          "outcome": "moved right to B"
+        },
+        {
+          "step": 36,
+          "location": "B",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "turn-at-wall",
+          "action": "MoveLeft",
+          "world_before": " [A:.] >[B:.]",
+          "outcome": "moved left to A"
+        },
+        {
+          "step": 37,
+          "location": "A",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "sweep-right",
+          "action": "MoveRight",
+          "world_before": ">[A:.]  [B:.]",
+          "outcome": "moved right to B"
+        },
+        {
+          "step": 38,
+          "location": "B",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "turn-at-wall",
+          "action": "MoveLeft",
+          "world_before": " [A:.] >[B:.]",
+          "outcome": "moved left to A"
+        },
+        {
+          "step": 39,
+          "location": "A",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "sweep-right",
+          "action": "MoveRight",
+          "world_before": ">[A:.]  [B:.]",
+          "outcome": "moved right to B"
+        },
+        {
+          "step": 40,
+          "location": "B",
+          "status": "Clean",
+          "all_clean": false,
+          "rule": "turn-at-wall",
+          "action": "MoveLeft",
+          "world_before": " [A:.] >[B:.]",
+          "outcome": "moved left to A"
+        }
+      ]
+    }
+  }
+}
